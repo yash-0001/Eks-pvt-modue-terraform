@@ -1,54 +1,96 @@
 variable "aws_region" {
   type    = string
-  default = "us-west-1" # change as needed
+  
 }
 
 variable "cluster_name" {
   type    = string
-  default = "private-eks-cluster"
+  
 }
 
 variable "vpc_cidr" {
   type    = string
-  default = "10.10.0.0/16"
+  
 }
 
 variable "public_subnets_cidrs" {
   type    = list(string)
-  default = ["10.10.1.0/24", "10.10.2.0/24"]
+  
 }
 
 variable "private_subnets_cidrs" {
   type    = list(string)
-  default = ["10.10.11.0/24", "10.10.12.0/24"]
+  
 }
 
 variable "availability_zones" {
   type    = list(string)
-  default = [] # default empty = auto-pick from data source
+  
 }
 
 variable "node_group_instance_types" {
   type    = list(string)
-  default = ["t2.medium"]
+  
 }
 
 variable "node_group_desired" {
   type    = number
-  default = 2
+  
 }
 
 variable "node_group_min" {
   type    = number
-  default = 1
+  
 }
 
 variable "node_group_max" {
   type    = number
-  default = 3
+  
 }
 
 variable "cluster_version" {
   type    = string
-  default = "1.28"
+  
+}
+
+variable "interface_endpoint_port" {
+  type        = number
+  description = "Port to allow for VPC interface endpoints (typically 443 for HTTPS)"
+}
+variable "egress_cidr_blocks" {
+  type        = list(string)
+  description = "CIDR blocks allowed for egress traffic from endpoint security group"
+}
+
+variable "worker_sg_https_port" {
+  type        = number
+  description = "Port used by worker nodes to communicate with the control plane"
+}
+
+variable "worker_sg_egress_cidrs" {
+  type        = list(string)
+  description = "CIDR blocks allowed for egress from worker nodes"
+}
+
+variable "worker_sg_protocol" {
+  type        = string
+  description = "Protocol to allow for intra-node and egress communication"
+}
+
+variable "private_subnet_ids" { type = list(string) }
+variable "cluster_role_arn" {}
+variable "node_role_arn" {}
+
+variable "instance_type" {
+  
+}
+variable "public_subnet_id" {
+  
+}
+
+variable "key_name" {
+  
+}
+variable "ami_id" {
+  
 }
